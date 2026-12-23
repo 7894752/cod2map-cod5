@@ -1,0 +1,2293 @@
+{
+ "name": "cod2map",
+ "original_sha256": "4e7bafb4750232974396d38644c2ef2c4eefdf3d4a41cf20de64e7a21c682a9d",
+ "original_size": 1208320,
+ "units": [
+  {
+   "source": "src/universal/com_vector4_const.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_vector4_const.cpp",
+   "obj": "00_com_vector4_const",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/assertive.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\assertive.cpp",
+   "obj": "01_assertive",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/bgame/bg_weapons.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\bgame\\bg_weapons.cpp",
+   "obj": "01b_bg_weapons",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/brush.cpp",
+   "cwd": "cod2map",
+   "file": ".\\brush.cpp",
+   "obj": "02_brush",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{src}",
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/brush_edges.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\brush_edges.cpp",
+   "obj": "03_brush_edges",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/cod2map",
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/brush_sides.cpp",
+   "cwd": "cod2map",
+   "file": ".\\brush_sides.cpp",
+   "obj": "04_brush_sides",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/bsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\bsp.cpp",
+   "obj": "05_bsp",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/bspfile.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\bspfile.cpp",
+   "obj": "06_bspfile",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/lod.cpp",
+   "cwd": "cod2map",
+   "file": ".\\lod.cpp",
+   "obj": "64_lod",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/burnable.cpp",
+   "cwd": "cod2map",
+   "file": ".\\burnable.cpp",
+   "obj": "64b_burnable",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "libs/cmdlib/cmdlib.cpp",
+   "cwd": "cod2map",
+   "file": "..\\libs\\cmdlib\\cmdlib.cpp",
+   "obj": "07_cmdlib",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "libs/cmdlib/cmdlib_fs.cpp",
+   "cwd": "cod2map",
+   "file": "..\\libs\\cmdlib\\cmdlib_fs.cpp",
+   "obj": "08_cmdlib_fs",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/collision.cpp",
+   "cwd": "cod2map",
+   "file": ".\\collision.cpp",
+   "obj": "09_collision",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/collvec.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\collvec.cpp",
+   "obj": "10_collvec",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/com_convexhull.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_convexhull.cpp",
+   "obj": "54_com_convexhull",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/com_math_anglevectors.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_math_anglevectors.cpp",
+   "obj": "11_com_math_anglevectors",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/com_memory.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_memory.cpp",
+   "obj": "12_com_memory",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/errors.cpp",
+   "cwd": "cod2map",
+   "file": ".\\errors.cpp",
+   "obj": "13_errors",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/facebsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\facebsp.cpp",
+   "obj": "14_facebsp",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/fixedpoint.cpp",
+   "cwd": "cod2map",
+   "file": ".\\fixedpoint.cpp",
+   "obj": "15_fixedpoint",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/leakfile.cpp",
+   "cwd": "cod2map",
+   "file": ".\\leakfile.cpp",
+   "obj": "16_leakfile",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/lightmaps.cpp",
+   "cwd": "cod2map",
+   "file": ".\\lightmaps.cpp",
+   "obj": "17_lightmaps",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map.cpp",
+   "cwd": "cod2map",
+   "file": ".\\map.cpp",
+   "obj": "18_map",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map_reflection_probe.cpp",
+   "cwd": "cod2map",
+   "file": ".\\map_reflection_probe.cpp",
+   "obj": "19_map_reflection_probe",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map_parse.c",
+   "cwd": "cod2map",
+   "file": ".\\map_parse.c",
+   "obj": "20_map_parse",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/materials.cpp",
+   "cwd": "cod2map",
+   "file": ".\\materials.cpp",
+   "obj": "21_materials",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/mesh.c",
+   "cwd": "cod2map",
+   "file": ".\\mesh.c",
+   "obj": "22_mesh",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "common/mutex.c",
+   "cwd": "cod2map",
+   "file": "..\\common\\mutex.c",
+   "obj": "23_mutex",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/patch.cpp",
+   "cwd": "cod2map",
+   "file": ".\\patch.cpp",
+   "obj": "24_patch",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/physics/physconstraints_load_obj.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\physconstraints_load_obj.cpp",
+   "obj": "24b_physconstraints_load_obj",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": []
+  },
+  {
+   "source": "common/poly2d.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\poly2d.cpp",
+   "obj": "25_poly2d",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/polylib.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\polylib.cpp",
+   "obj": "26_polylib",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/portals.cpp",
+   "cwd": "cod2map",
+   "file": ".\\portals.cpp",
+   "obj": "27_portals",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/cod2map",
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/primarylights.cpp",
+   "cwd": "cod2map",
+   "file": ".\\primarylights.cpp",
+   "obj": "28_primarylights",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/primarylights_region.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\primarylights_region.cpp",
+   "obj": "29_primarylights_region",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/prtfile.c",
+   "cwd": "cod2map",
+   "file": "prtfile.c",
+   "obj": "30_prtfile",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/raster.cpp",
+   "cwd": "cod2map",
+   "file": ".\\raster.cpp",
+   "obj": "30b_raster",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/stdafx.cpp",
+   "cwd": "cod2map",
+   "file": ".\\stdafx.cpp",
+   "obj": "30c_stdafx",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/surface.cpp",
+   "cwd": "cod2map",
+   "file": ".\\surface.cpp",
+   "obj": "31_surface",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/surfaceflags.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\surfaceflags.cpp",
+   "obj": "32_surfaceflags",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/tangentspace.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\tangentspace.cpp",
+   "obj": "33_tangentspace",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "common/targetplatform.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\targetplatform.cpp",
+   "obj": "34_targetplatform",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "common/texturevecs.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\texturevecs.cpp",
+   "obj": "35_texturevecs",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/threads.c",
+   "cwd": "cod2map",
+   "file": "threads.c",
+   "obj": "36_threads",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/tree.c",
+   "cwd": "cod2map",
+   "file": ".\\tree.c",
+   "obj": "37_tree",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/qcommon/mem_track.cpp",
+   "cwd": "src/qcommon",
+   "file": ".\\mem_track.cpp",
+   "obj": "38_mem_track",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris.cpp",
+   "obj": "39_tris",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_coalesce.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_coalesce.cpp",
+   "obj": "40_tris_coalesce",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_combinelayers.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_combinelayers.cpp",
+   "obj": "41_tris_combinelayers",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_gridtree.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_gridtree.cpp",
+   "obj": "42_tris_gridtree",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_lightmap.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_lightmap.cpp",
+   "obj": "43_tris_lightmap",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "r_mem_track.cpp",
+   "cwd": ".",
+   "file": ".\\r_mem_track.cpp",
+   "obj": "44_r_mem_track",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_mergeconcave.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_mergeconcave.cpp",
+   "obj": "45_tris_mergeconcave",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_mergeverts.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_mergeverts.cpp",
+   "obj": "46_tris_mergeverts",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_sunshadow.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_sunshadow.cpp",
+   "obj": "47_tris_sunshadow",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_tesselate.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_tesselate.cpp",
+   "obj": "48_tris_tesselate",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_tjunc.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_tjunc.cpp",
+   "obj": "49_tris_tjunc",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/layers.cpp",
+   "cwd": "cod2map",
+   "file": ".\\layers.cpp",
+   "obj": "63_layers",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/vis.cpp",
+   "cwd": "cod2map",
+   "file": ".\\vis.cpp",
+   "obj": "50_vis",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/visflow.cpp",
+   "cwd": "cod2map",
+   "file": ".\\visflow.cpp",
+   "obj": "51_visflow",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/water.cpp",
+   "cwd": "cod2map",
+   "file": ".\\water.cpp",
+   "obj": "51b_water",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "cod2map/writebsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\writebsp.cpp",
+   "obj": "52_writebsp",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/aabbtree.cpp",
+   "cwd": "src/universal",
+   "file": ".\\aabbtree.cpp",
+   "obj": "53_aabbtree",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/com_files.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_files.cpp",
+   "obj": "55_com_files",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": [
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "src/universal/com_math.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_math.cpp",
+   "obj": "56_com_math",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/com_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_shared.cpp",
+   "obj": "57_com_shared",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/dvar.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\dvar.cpp",
+   "obj": "58_dvar",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/q_parse.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\q_parse.cpp",
+   "obj": "59_q_parse",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/universal/q_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\q_shared.cpp",
+   "obj": "60_q_shared",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/win32/win_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\win32\\win_shared.cpp",
+   "obj": "61_win_shared",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "src/qcommon/threads.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\qcommon\\threads.cpp",
+   "obj": "62_threads",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": []
+  },
+  {
+   "source": "third_party/zlib-1.1.4/adler32.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "adler32.cpp",
+   "obj": "z_adler32",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/compress.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "compress.cpp",
+   "obj": "z_compress",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/deflate.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "deflate.cpp",
+   "obj": "z_deflate",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infblock.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "infblock.cpp",
+   "obj": "z_infblock",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infcodes.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "infcodes.cpp",
+   "obj": "z_infcodes",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inffast.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "inffast.cpp",
+   "obj": "z_inffast",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inflate.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "inflate.cpp",
+   "obj": "z_inflate",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inftrees.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "inftrees.cpp",
+   "obj": "z_inftrees",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infutil.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "infutil.cpp",
+   "obj": "z_infutil",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/trees.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "trees.cpp",
+   "obj": "z_trees",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/uncompr.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "uncompr.cpp",
+   "obj": "z_uncompr",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "third_party/minizip-0.15/unzip.cpp",
+   "cwd": "third_party/minizip-0.15",
+   "file": "unzip.cpp",
+   "obj": "z_unzip",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/third_party/minizip-0.15",
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/zutil.cpp",
+   "cwd": "third_party/zlib-1.1.4",
+   "file": "zutil.cpp",
+   "obj": "z_zutil",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}/src/universal",
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "cod2map/collision_mesh.cpp",
+   "cwd": "cod2map",
+   "file": ".\\collision_mesh.cpp",
+   "obj": "65_collision_mesh",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/collision_decompose.cpp",
+   "cwd": "cod2map",
+   "file": ".\\collision_decompose.cpp",
+   "obj": "66_collision_decompose",
+   "compiler": "sp1",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TP"
+   ],
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "third_party/qhull-2002.1/mem.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "mem.c",
+   "obj": "q_mem",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/global.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "global.c",
+   "obj": "q_global",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/poly2.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "poly2.c",
+   "obj": "q_poly2",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/poly.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "poly.c",
+   "obj": "q_poly",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/qhull.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "qhull.c",
+   "obj": "q_qhull",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/user.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "user.c",
+   "obj": "q_user",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/qset.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "qset.c",
+   "obj": "q_qset",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/stat.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "stat.c",
+   "obj": "q_stat",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/geom2.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "geom2.c",
+   "obj": "q_geom2",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/geom.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "geom.c",
+   "obj": "q_geom",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/merge.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "merge.c",
+   "obj": "q_merge",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  },
+  {
+   "source": "third_party/qhull-2002.1/io.c",
+   "cwd": "third_party/qhull-2002.1",
+   "file": "io.c",
+   "obj": "q_io",
+   "compiler": "rtm",
+   "flags": [
+    "/nologo",
+    "/c",
+    "/Zi",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/EHsc",
+    "/O2",
+    "/Ob1",
+    "/MT",
+    "/GS",
+    "/DNDEBUG",
+    "/TC"
+   ],
+   "include": [],
+   "library": "qhull.lib"
+  }
+ ],
+ "link": {
+  "flags": [
+   "/NOLOGO",
+   "/SUBSYSTEM:CONSOLE,4.0",
+   "/MACHINE:X86",
+   "/INCREMENTAL:NO",
+   "/DEBUG",
+   "/STACK:4194304,4096",
+   "/HEAP:1048576,4096",
+   "/ALIGN:4096",
+   "/FILEALIGN:4096",
+   "/FIXED",
+   "/BASE:0x400000",
+   "/MANIFEST:NO",
+   "/OPT:NOREF",
+   "/PDBALTPATH:D:\\cod5\\cod\\cod5modtools\\bin\\cod2map.pdb"
+  ],
+  "libraries": [
+   "{dxsdk_lib}/d3dx9.lib",
+   "winmm.lib",
+   "qhull.lib",
+   "kernel32.lib",
+   "user32.lib",
+   "gdi32.lib"
+  ],
+  "manifest": "src/cod2map/cod2map.manifest"
+ },
+ "stamp": {
+  "coff_time_date_stamp": "2feeba49",
+  "debug_time_date_stamps": [
+   "2feeba49"
+  ],
+  "codeview_guid_age": "a513b16bb5908e43af1584b8c2bc7ed114000000"
+ },
+ "toolchain": {
+  "vc": {
+   "bin/cl.exe": "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c",
+   "bin/c1.dll": "be425bf69704a3717a0265574a357cc64e7daf42ae269c30ba5cda651e244254",
+   "bin/c1xx.dll": "391b9d99bfd3566922623b156e38b7e3f780f2a18fdaa440982ad09961297b0d",
+   "bin/c2.dll": "497d1ffe57f75db8b458167bdea475f3962829e139b355a2672a4ef51c716413",
+   "bin/link.exe": "16beda175e8e83f45187c0cd18eed06d0ec26a401d0bbc3544074c57eeebaff5",
+   "bin/lib.exe": "5053e465028f01a5ab36709d702dd6e31233e451a4a71a59ea9efd7a7a304090",
+   "lib/libcmt.lib": "3bc6c5b90f8507964839fd0264d8565c3b766d01f9efcad336532a11e8f06ac3",
+   "lib/libcpmt.lib": "e1b17cb213bfcf77e3c0988f8cb33ec8be143872d1c52de62c5da07ea1eb8031",
+   "lib/oldnames.lib": "321bcc7062455d96193333fe291e77e10d5c96616c40dec1784161c6a2bdbe82"
+  },
+  "vc_rtm": {
+   "bin/cl.exe": "3cbf4306526c06a07d09fd4785ac290c7ac7b52355944e7b377e08f5d8e7ece7",
+   "bin/c1.dll": "be84b91b22bf67435525904e63db3c33afa6ea64dae9200e73db23439804254a",
+   "bin/c1xx.dll": "e4890058a1f928538b27246af1f5c6f95551fc0ad380639b1bf1d6b143b80d09",
+   "bin/c2.dll": "ebca6ef587d6e028b50cc79fe71dd6155230ecb51014295399e8f00e8865ff86"
+  },
+  "ide": {
+   "mspdb80.dll": "92e4d5684040e87abe599db87d79cf1d75e7ab07726c590996b9c32242bc9d0e",
+   "mspdbcore.dll": "75df53ed64493816388aff9cf4bbf8c87aa9cbf461df5038770ef632269c558e",
+   "mspdbsrv.exe": "a216a6a07adb23894bef5f658a9b12adc14b1f471eac73abb53e8d54cdff1e4f",
+   "msobj80.dll": "02747cf37e2c8303d6d7c62bcdd83a458b52b62fa302c11038a6fea44a085edd"
+  },
+  "sdk": {
+   "Bin/mt.exe": "b7ecda46632b28085f7e40f78c97d86118d6e42607647e6fb746e75759ca37cb",
+   "Lib/kernel32.lib": "42a96eb7aac53303254d4a5e061e94429d436dab353ff37774314c31dee4e6f2",
+   "Lib/user32.lib": "ad95124a0182d955a0065f5817ee92746f602d0535a1c359a2789c422b830c2a",
+   "Lib/gdi32.lib": "f4406a901fd94faa227058c6366d62a3f8ef26de0f44abe51e456056552643de",
+   "Lib/winmm.lib": "7964d85ac35ba37829058093927ba0f22c08b5d506c512b552c54bc1a2db6202"
+  },
+  "dxsdk_include": {
+   "d3dx9.h": "22090a940c1a24ff99205d793ae577e62e700408da3f5925ba17c3739bca2e3a",
+   "d3dx9mesh.h": "9430487b9a0f6cbbb6839e27811bb70bbcd2d958666fc75c8da9d20ccc60bc41",
+   "d3d9.h": "18aaa7684f47809cc87eb3d9fd986ae9959af2f2092a1e4a0fe1562c1329d95f"
+  },
+  "dxsdk_lib": {
+   "d3dx9.lib": "1109b00c0be19c1310fb4f61835edc238356da7e96a208530c649b68a46ab9b7"
+  }
+ }
+}

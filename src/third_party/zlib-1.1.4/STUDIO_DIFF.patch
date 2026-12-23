@@ -1,0 +1,1434 @@
+--- a/adler32.c
++++ b/adler32.cpp
+@@ -5,6 +5,7 @@
+ 
+ /* @(#) $Id$ */
+ 
++#include "zlib_prefix.h"
+ #include "zlib.h"
+ 
+ #define BASE 65521L /* largest prime smaller than 65536 */
+@@ -18,10 +19,7 @@
+ #define DO16(buf)   DO8(buf,0); DO8(buf,8);
+ 
+ /* ========================================================================= */
+-uLong ZEXPORT adler32(adler, buf, len)
+-    uLong adler;
+-    const Bytef *buf;
+-    uInt len;
++uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
+ {
+     unsigned long s1 = adler & 0xffff;
+     unsigned long s2 = (adler >> 16) & 0xffff;
+--- a/compress.c
++++ b/compress.cpp
+@@ -18,12 +18,7 @@
+    memory, Z_BUF_ERROR if there was not enough room in the output buffer,
+    Z_STREAM_ERROR if the level parameter is invalid.
+ */
+-int ZEXPORT compress2 (dest, destLen, source, sourceLen, level)
+-    Bytef *dest;
+-    uLongf *destLen;
+-    const Bytef *source;
+-    uLong sourceLen;
+-    int level;
++int ZEXPORT compress2(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen, int level)
+ {
+     z_stream stream;
+     int err;
+@@ -58,11 +53,7 @@
+ 
+ /* ===========================================================================
+  */
+-int ZEXPORT compress (dest, destLen, source, sourceLen)
+-    Bytef *dest;
+-    uLongf *destLen;
+-    const Bytef *source;
+-    uLong sourceLen;
++int ZEXPORT compress(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen)
+ {
+     return compress2(dest, destLen, source, sourceLen, Z_DEFAULT_COMPRESSION);
+ }
+--- a/deflate.c
++++ b/deflate.cpp
+@@ -1,3 +1,7 @@
++#include "zlib_prefix.h"
++#ifdef __cplusplus
++extern "C" {
++#endif
+ /* deflate.c -- compress data using the deflation algorithm
+  * Copyright (C) 1995-2002 Jean-loup Gailly.
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+@@ -73,7 +77,7 @@
+ typedef block_state (*compress_func) OF((deflate_state *s, int flush));
+ /* Compression function. Returns the block state after the call. */
+ 
+-local void fill_window    OF((deflate_state *s));
++void fill_window    OF((deflate_state *s));
+ local block_state deflate_stored OF((deflate_state *s, int flush));
+ local block_state deflate_fast   OF((deflate_state *s, int flush));
+ local block_state deflate_slow   OF((deflate_state *s, int flush));
+@@ -187,11 +191,7 @@
+     zmemzero((Bytef *)s->head, (unsigned)(s->hash_size-1)*sizeof(*s->head));
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateInit_(strm, level, version, stream_size)
+-    z_streamp strm;
+-    int level;
+-    const char *version;
+-    int stream_size;
++int ZEXPORT deflateInit_(z_streamp strm, int level, const char *version, int stream_size)
+ {
+     return deflateInit2_(strm, level, Z_DEFLATED, MAX_WBITS, DEF_MEM_LEVEL,
+ 			 Z_DEFAULT_STRATEGY, version, stream_size);
+@@ -199,16 +199,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateInit2_(strm, level, method, windowBits, memLevel, strategy,
+-		  version, stream_size)
+-    z_streamp strm;
+-    int  level;
+-    int  method;
+-    int  windowBits;
+-    int  memLevel;
+-    int  strategy;
+-    const char *version;
+-    int stream_size;
++int ZEXPORT deflateInit2_(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy, const char *version, int stream_size)
+ {
+     deflate_state *s;
+     int noheader = 0;
+@@ -288,10 +279,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateSetDictionary (strm, dictionary, dictLength)
+-    z_streamp strm;
+-    const Bytef *dictionary;
+-    uInt  dictLength;
++int ZEXPORT deflateSetDictionary (z_streamp strm, const Bytef *dictionary, uInt dictLength)
+ {
+     deflate_state *s;
+     uInt length = dictLength;
+@@ -329,8 +317,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateReset (strm)
+-    z_streamp strm;
++int ZEXPORT deflateReset (z_streamp strm)
+ {
+     deflate_state *s;
+     
+@@ -359,10 +346,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateParams(strm, level, strategy)
+-    z_streamp strm;
+-    int level;
+-    int strategy;
++int ZEXPORT deflateParams(z_streamp strm, int level, int strategy)
+ {
+     deflate_state *s;
+     compress_func func;
+@@ -399,9 +383,7 @@
+  * IN assertion: the stream state is correct and there is enough room in
+  * pending_buf.
+  */
+-local void putShortMSB (s, b)
+-    deflate_state *s;
+-    uInt b;
++local void putShortMSB (deflate_state *s, uInt b)
+ {
+     put_byte(s, (Byte)(b >> 8));
+     put_byte(s, (Byte)(b & 0xff));
+@@ -413,8 +395,7 @@
+  * to avoid allocating a large strm->next_out buffer and copying into it.
+  * (See also read_buf()).
+  */
+-local void flush_pending(strm)
+-    z_streamp strm;
++local void flush_pending(z_streamp strm)
+ {
+     unsigned len = strm->state->pending;
+ 
+@@ -433,9 +414,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflate (strm, flush)
+-    z_streamp strm;
+-    int flush;
++int ZEXPORT deflate (z_streamp strm, int flush)
+ {
+     int old_flush; /* value of flush param for previous deflate call */
+     deflate_state *s;
+@@ -567,8 +546,7 @@
+ }
+ 
+ /* ========================================================================= */
+-int ZEXPORT deflateEnd (strm)
+-    z_streamp strm;
++int ZEXPORT deflateEnd (z_streamp strm)
+ {
+     int status;
+ 
+@@ -597,9 +575,7 @@
+  * To simplify the source, this is not supported for 16-bit MSDOS (which
+  * doesn't have enough memory anyway to duplicate compression states).
+  */
+-int ZEXPORT deflateCopy (dest, source)
+-    z_streamp dest;
+-    z_streamp source;
++int ZEXPORT deflateCopy (z_streamp dest, z_streamp source)
+ {
+ #ifdef MAXSEG_64K
+     return Z_STREAM_ERROR;
+@@ -659,10 +635,7 @@
+  * allocating a large strm->next_in buffer and copying from it.
+  * (See also flush_pending()).
+  */
+-local int read_buf(strm, buf, size)
+-    z_streamp strm;
+-    Bytef *buf;
+-    unsigned size;
++local int read_buf(z_streamp strm, Bytef *buf, unsigned size)
+ {
+     unsigned len = strm->avail_in;
+ 
+@@ -684,8 +657,7 @@
+ /* ===========================================================================
+  * Initialize the "longest match" routines for a new zlib stream
+  */
+-local void lm_init (s)
+-    deflate_state *s;
++local void lm_init (deflate_state *s)
+ {
+     s->window_size = (ulg)2L*s->w_size;
+ 
+@@ -722,10 +694,96 @@
+ /* For 80x86 and 680x0, an optimized version will be provided in match.asm or
+  * match.S. The code will be functionally equivalent.
+  */
+-#ifndef FASTEST
+-local uInt longest_match(s, cur_match)
+-    deflate_state *s;
+-    IPos cur_match;                             /* current match */
++local uInt longest_match(deflate_state *s, IPos cur_match);
++
++#endif /* ASMV */
++
++#ifdef DEBUG
++/* ===========================================================================
++ * Check that the match at match_start is indeed a match.
++ */
++local void check_match(deflate_state *s, IPos start, IPos match, int length)
++{
++    /* check that the match is indeed a match */
++    if (zmemcmp(s->window + match,
++                s->window + start, length) != EQUAL) {
++        fprintf(stderr, " start %u, match %u, length %d\n",
++		start, match, length);
++        do {
++	    fprintf(stderr, "%c%c", s->window[match++], s->window[start++]);
++	} while (--length != 0);
++        z_error("invalid match");
++    }
++    if (z_verbose > 1) {
++        fprintf(stderr,"\\[%d,%d]", start-match, length);
++        do { putc(s->window[start++], stderr); } while (--length != 0);
++    }
++}
++#else
++#  define check_match(s, start, match, length)
++#endif
++
++/* ===========================================================================
++ * Fill the window when the lookahead becomes insufficient.
++ * Updates strstart and lookahead.
++ *
++ * IN assertion: lookahead < MIN_LOOKAHEAD
++ * OUT assertions: strstart <= window_size-MIN_LOOKAHEAD
++ *    At least one byte has been read, or avail_in == 0; reads are
++ *    performed for at least two bytes (required for the zip translate_eol
++ *    option -- not supported here).
++ */
++local void fill_window(deflate_state *s);
++
++/* ===========================================================================
++ * Flush the current block, with given end-of-file flag.
++ * IN assertion: strstart is set to the end of the current match.
++ */
++#define FLUSH_BLOCK_ONLY(s, eof) { \
++   _tr_flush_block(s, (s->block_start >= 0L ? \
++                   (charf *)&s->window[(unsigned)s->block_start] : \
++                   (charf *)Z_NULL), \
++		(ulg)((long)s->strstart - s->block_start), \
++		(eof)); \
++   s->block_start = s->strstart; \
++   flush_pending(s->strm); \
++   Tracev((stderr,"[FLUSH]")); \
++}
++
++/* Same but force premature exit if necessary. */
++#define FLUSH_BLOCK(s, eof) { \
++   FLUSH_BLOCK_ONLY(s, eof); \
++   if (s->strm->avail_out == 0) return (eof) ? finish_started : need_more; \
++}
++
++/* ===========================================================================
++ * Copy without compression as much as possible from the input stream, return
++ * the current block state.
++ * This function does not insert new strings in the dictionary since
++ * uncompressible data is probably not useful. This function is used
++ * only for the level=0 compression option.
++ * NOTE: this function should be optimized to avoid extra copying from
++ * window to pending_buf.
++ */
++local block_state deflate_stored(deflate_state *s, int flush);
++
++/* ===========================================================================
++ * Compress as much as possible from the input stream, return the current
++ * block state.
++ * This function does not perform lazy evaluation of matches and inserts
++ * new strings in the dictionary only for unmatched strings or for short
++ * matches. It is used only for the fast compression options.
++ */
++local block_state deflate_fast(deflate_state *s, int flush);
++
++/* ===========================================================================
++ * Same as above, but achieves better compression. We use a lazy
++ * evaluation for matches: a match is finally adopted only if there is
++ * no better match at the next window position.
++ */
++local block_state deflate_slow(deflate_state *s, int flush);
++
++local uInt longest_match(deflate_state *s, IPos cur_match)
+ {
+     unsigned chain_length = s->max_chain_length;/* max hash chain length */
+     register Bytef *scan = s->window + s->strstart; /* current string */
+@@ -861,105 +919,14 @@
+     return s->lookahead;
+ }
+ 
+-#else /* FASTEST */
+-/* ---------------------------------------------------------------------------
+- * Optimized version for level == 1 only
+- */
+-local uInt longest_match(s, cur_match)
+-    deflate_state *s;
+-    IPos cur_match;                             /* current match */
+-{
+-    register Bytef *scan = s->window + s->strstart; /* current string */
+-    register Bytef *match;                       /* matched string */
+-    register int len;                           /* length of current match */
+-    register Bytef *strend = s->window + s->strstart + MAX_MATCH;
+-
+-    /* The code is optimized for HASH_BITS >= 8 and MAX_MATCH-2 multiple of 16.
+-     * It is easy to get rid of this optimization if necessary.
+-     */
+-    Assert(s->hash_bits >= 8 && MAX_MATCH == 258, "Code too clever");
+-
+-    Assert((ulg)s->strstart <= s->window_size-MIN_LOOKAHEAD, "need lookahead");
+-
+-    Assert(cur_match < s->strstart, "no future");
+-
+-    match = s->window + cur_match;
+-
+-    /* Return failure if the match length is less than 2:
+-     */
+-    if (match[0] != scan[0] || match[1] != scan[1]) return MIN_MATCH-1;
+-
+-    /* The check at best_len-1 can be removed because it will be made
+-     * again later. (This heuristic is not always a win.)
+-     * It is not necessary to compare scan[2] and match[2] since they
+-     * are always equal when the other bytes match, given that
+-     * the hash keys are equal and that HASH_BITS >= 8.
+-     */
+-    scan += 2, match += 2;
+-    Assert(*scan == *match, "match[2]?");
+-
+-    /* We check for insufficient lookahead only every 8th comparison;
+-     * the 256th check will be made at strstart+258.
+-     */
+-    do {
+-    } while (*++scan == *++match && *++scan == *++match &&
+-	     *++scan == *++match && *++scan == *++match &&
+-	     *++scan == *++match && *++scan == *++match &&
+-	     *++scan == *++match && *++scan == *++match &&
+-	     scan < strend);
+-
+-    Assert(scan <= s->window+(unsigned)(s->window_size-1), "wild scan");
+-
+-    len = MAX_MATCH - (int)(strend - scan);
+-
+-    if (len < MIN_MATCH) return MIN_MATCH - 1;
+-
+-    s->match_start = cur_match;
+-    return len <= s->lookahead ? len : s->lookahead;
+-}
+-#endif /* FASTEST */
+-#endif /* ASMV */
+-
+-#ifdef DEBUG
+-/* ===========================================================================
+- * Check that the match at match_start is indeed a match.
+- */
+-local void check_match(s, start, match, length)
+-    deflate_state *s;
+-    IPos start, match;
+-    int length;
+-{
+-    /* check that the match is indeed a match */
+-    if (zmemcmp(s->window + match,
+-                s->window + start, length) != EQUAL) {
+-        fprintf(stderr, " start %u, match %u, length %d\n",
+-		start, match, length);
+-        do {
+-	    fprintf(stderr, "%c%c", s->window[match++], s->window[start++]);
+-	} while (--length != 0);
+-        z_error("invalid match");
+-    }
+-    if (z_verbose > 1) {
+-        fprintf(stderr,"\\[%d,%d]", start-match, length);
+-        do { putc(s->window[start++], stderr); } while (--length != 0);
+-    }
+-}
+-#else
+-#  define check_match(s, start, match, length)
+-#endif
+-
+-/* ===========================================================================
+- * Fill the window when the lookahead becomes insufficient.
+- * Updates strstart and lookahead.
+- *
+- * IN assertion: lookahead < MIN_LOOKAHEAD
+- * OUT assertions: strstart <= window_size-MIN_LOOKAHEAD
+- *    At least one byte has been read, or avail_in == 0; reads are
+- *    performed for at least two bytes (required for the zip translate_eol
+- *    option -- not supported here).
+- */
+-local void fill_window(s)
+-    deflate_state *s;
++static Pos SlideHashPosition(short difference)
++{
++    unsigned value = difference;
++    return (Pos)(value & ~(value >> 16));
++}
++
++local void fill_window(deflate_state *s)
++
+ {
+     register unsigned n, m;
+     register Posf *p;
+@@ -969,20 +936,7 @@
+     do {
+         more = (unsigned)(s->window_size -(ulg)s->lookahead -(ulg)s->strstart);
+ 
+-        /* Deal with !@#$% 64K limit: */
+-        if (more == 0 && s->strstart == 0 && s->lookahead == 0) {
+-            more = wsize;
+-
+-        } else if (more == (unsigned)(-1)) {
+-            /* Very unlikely, but possible on 16 bit machine if strstart == 0
+-             * and lookahead == 1 (input done one byte at time)
+-             */
+-            more--;
+-
+-        /* If the window is almost full and there is insufficient lookahead,
+-         * move the upper half to the lower one to make room in the upper half.
+-         */
+-        } else if (s->strstart >= wsize+MAX_DIST(s)) {
++        if (s->strstart >= wsize+MAX_DIST(s)) {
+ 
+             zmemcpy(s->window, s->window+wsize, (unsigned)wsize);
+             s->match_start -= wsize;
+@@ -995,12 +949,20 @@
+                later. (Using level 0 permanently is not an optimal usage of
+                zlib, so we don't care about this pathological case.)
+              */
+-	    n = s->hash_size;
+-	    p = &s->head[n];
+-	    do {
+-		m = *--p;
+-		*p = (Pos)(m >= wsize ? m-wsize : NIL);
+-	    } while (--n);
++            p = s->head;
++            const unsigned groups = s->hash_size >> 2;
++            for (n = 0; n < groups; ++n) {
++                Pos positions[4];
++                positions[0] = SlideHashPosition(p[0] - wsize);
++                positions[1] = SlideHashPosition(p[1] - wsize);
++                positions[2] = SlideHashPosition(p[2] - wsize);
++                positions[3] = SlideHashPosition(p[3] - wsize);
++                p[0] = positions[0];
++                p[1] = positions[1];
++                p[2] = positions[2];
++                p[3] = positions[3];
++                p += 4;
++            }
+ 
+ 	    n = wsize;
+ #ifndef FASTEST
+@@ -1048,39 +1010,7 @@
+     } while (s->lookahead < MIN_LOOKAHEAD && s->strm->avail_in != 0);
+ }
+ 
+-/* ===========================================================================
+- * Flush the current block, with given end-of-file flag.
+- * IN assertion: strstart is set to the end of the current match.
+- */
+-#define FLUSH_BLOCK_ONLY(s, eof) { \
+-   _tr_flush_block(s, (s->block_start >= 0L ? \
+-                   (charf *)&s->window[(unsigned)s->block_start] : \
+-                   (charf *)Z_NULL), \
+-		(ulg)((long)s->strstart - s->block_start), \
+-		(eof)); \
+-   s->block_start = s->strstart; \
+-   flush_pending(s->strm); \
+-   Tracev((stderr,"[FLUSH]")); \
+-}
+-
+-/* Same but force premature exit if necessary. */
+-#define FLUSH_BLOCK(s, eof) { \
+-   FLUSH_BLOCK_ONLY(s, eof); \
+-   if (s->strm->avail_out == 0) return (eof) ? finish_started : need_more; \
+-}
+-
+-/* ===========================================================================
+- * Copy without compression as much as possible from the input stream, return
+- * the current block state.
+- * This function does not insert new strings in the dictionary since
+- * uncompressible data is probably not useful. This function is used
+- * only for the level=0 compression option.
+- * NOTE: this function should be optimized to avoid extra copying from
+- * window to pending_buf.
+- */
+-local block_state deflate_stored(s, flush)
+-    deflate_state *s;
+-    int flush;
++local block_state deflate_stored(deflate_state *s, int flush)
+ {
+     /* Stored blocks are limited to 0xffff bytes, pending_buf is limited
+      * to pending_buf_size, and each stored block has a 5 byte header:
+@@ -1129,16 +1059,7 @@
+     return flush == Z_FINISH ? finish_done : block_done;
+ }
+ 
+-/* ===========================================================================
+- * Compress as much as possible from the input stream, return the current
+- * block state.
+- * This function does not perform lazy evaluation of matches and inserts
+- * new strings in the dictionary only for unmatched strings or for short
+- * matches. It is used only for the fast compression options.
+- */
+-local block_state deflate_fast(s, flush)
+-    deflate_state *s;
+-    int flush;
++local block_state deflate_fast(deflate_state *s, int flush)
+ {
+     IPos hash_head = NIL; /* head of the hash chain */
+     int bflush;           /* set if current block must be flushed */
+@@ -1227,14 +1148,7 @@
+     return flush == Z_FINISH ? finish_done : block_done;
+ }
+ 
+-/* ===========================================================================
+- * Same as above, but achieves better compression. We use a lazy
+- * evaluation for matches: a match is finally adopted only if there is
+- * no better match at the next window position.
+- */
+-local block_state deflate_slow(s, flush)
+-    deflate_state *s;
+-    int flush;
++local block_state deflate_slow(deflate_state *s, int flush)
+ {
+     IPos hash_head = NIL;    /* head of hash chain */
+     int bflush;              /* set if current block must be flushed */
+@@ -1348,3 +1262,7 @@
+     FLUSH_BLOCK(s, flush == Z_FINISH);
+     return flush == Z_FINISH ? finish_done : block_done;
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/infblock.c
++++ b/infblock.cpp
+@@ -2,6 +2,10 @@
+  * Copyright (C) 1995-2002 Mark Adler
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
++
++#ifdef __cplusplus
++extern "C" {
++#endif
+ 
+ #include "zutil.h"
+ #include "infblock.h"
+@@ -65,10 +69,7 @@
+  */
+ 
+ 
+-void inflate_blocks_reset(s, z, c)
+-inflate_blocks_statef *s;
+-z_streamp z;
+-uLongf *c;
++void inflate_blocks_reset(inflate_blocks_statef *s, z_streamp z, uLongf *c)
+ {
+   if (c != Z_NULL)
+     *c = s->check;
+@@ -86,10 +87,7 @@
+ }
+ 
+ 
+-inflate_blocks_statef *inflate_blocks_new(z, c, w)
+-z_streamp z;
+-check_func c;
+-uInt w;
++inflate_blocks_statef *inflate_blocks_new(z_streamp z, check_func c, uInt w)
+ {
+   inflate_blocks_statef *s;
+ 
+@@ -117,10 +115,7 @@
+ }
+ 
+ 
+-int inflate_blocks(s, z, r)
+-inflate_blocks_statef *s;
+-z_streamp z;
+-int r;
++int inflate_blocks(inflate_blocks_statef *s, z_streamp z, int r)
+ {
+   uInt t;               /* temporary storage */
+   uLong b;              /* bit buffer */
+@@ -326,6 +321,7 @@
+           LEAVE
+         }
+         Tracev((stderr, "inflate:       trees ok\n"));
++        ZFREE(z, s->sub.trees.blens);
+         if ((c = inflate_codes_new(bl, bd, tl, td, z)) == Z_NULL)
+         {
+           r = Z_MEM_ERROR;
+@@ -333,7 +329,6 @@
+         }
+         s->sub.decode.codes = c;
+       }
+-      ZFREE(z, s->sub.trees.blens);
+       s->mode = CODES;
+     case CODES:
+       UPDATE
+@@ -369,9 +364,7 @@
+ }
+ 
+ 
+-int inflate_blocks_free(s, z)
+-inflate_blocks_statef *s;
+-z_streamp z;
++int inflate_blocks_free(inflate_blocks_statef *s, z_streamp z)
+ {
+   inflate_blocks_reset(s, z, Z_NULL);
+   ZFREE(z, s->window);
+@@ -382,10 +375,7 @@
+ }
+ 
+ 
+-void inflate_set_dictionary(s, d, n)
+-inflate_blocks_statef *s;
+-const Bytef *d;
+-uInt  n;
++void inflate_set_dictionary(inflate_blocks_statef *s, const Bytef *d, uInt n)
+ {
+   zmemcpy(s->window, d, n);
+   s->read = s->write = s->window + n;
+@@ -396,8 +386,11 @@
+  * by Z_SYNC_FLUSH or Z_FULL_FLUSH. 
+  * IN assertion: s != Z_NULL
+  */
+-int inflate_blocks_sync_point(s)
+-inflate_blocks_statef *s;
++int inflate_blocks_sync_point(inflate_blocks_statef *s)
+ {
+   return s->mode == LENS;
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/infcodes.c
++++ b/infcodes.cpp
+@@ -2,6 +2,11 @@
+  * Copyright (C) 1995-2002 Mark Adler
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
++
++#include "zlib_prefix.h"
++#ifdef __cplusplus
++extern "C" {
++#endif
+ 
+ #include "zutil.h"
+ #include "inftrees.h"
+@@ -56,11 +61,7 @@
+ };
+ 
+ 
+-inflate_codes_statef *inflate_codes_new(bl, bd, tl, td, z)
+-uInt bl, bd;
+-inflate_huft *tl;
+-inflate_huft *td; /* need separate declaration for Borland C++ */
+-z_streamp z;
++inflate_codes_statef *inflate_codes_new(uInt bl, uInt bd, inflate_huft *tl, inflate_huft *td, z_streamp z)
+ {
+   inflate_codes_statef *c;
+ 
+@@ -78,10 +79,7 @@
+ }
+ 
+ 
+-int inflate_codes(s, z, r)
+-inflate_blocks_statef *s;
+-z_streamp z;
+-int r;
++int inflate_codes(inflate_blocks_statef *s, z_streamp z, int r)
+ {
+   uInt j;               /* temporary storage */
+   inflate_huft *t;      /* temporary pointer */
+@@ -242,10 +240,12 @@
+ }
+ 
+ 
+-void inflate_codes_free(c, z)
+-inflate_codes_statef *c;
+-z_streamp z;
++void inflate_codes_free(inflate_codes_statef *c, z_streamp z)
+ {
+   ZFREE(z, c);
+   Tracev((stderr, "inflate:       codes free\n"));
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/inffast.c
++++ b/inffast.cpp
+@@ -3,6 +3,13 @@
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
+ 
++#include "zlib_prefix.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
+ #include "zutil.h"
+ #include "inftrees.h"
+ #include "infblock.h"
+@@ -25,12 +32,7 @@
+    at least ten.  The ten bytes are six bytes for the longest length/
+    distance pair plus four bytes for overloading the bit buffer. */
+ 
+-int inflate_fast(bl, bd, tl, td, s, z)
+-uInt bl, bd;
+-inflate_huft *tl;
+-inflate_huft *td; /* need separate declaration for Borland C++ */
+-inflate_blocks_statef *s;
+-z_streamp z;
++int inflate_fast(uInt bl,uInt bd,inflate_huft *tl,inflate_huft *td,inflate_blocks_statef *s,z_streamp z)
+ {
+   inflate_huft *t;      /* temporary pointer */
+   uInt e;               /* extra bits or operation */
+@@ -181,3 +183,7 @@
+   UPDATE
+   return Z_OK;
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/inflate.c
++++ b/inflate.cpp
+@@ -3,6 +3,8 @@
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
+ 
++extern "C" {
++#include "zlib_prefix.h"
+ #include "zutil.h"
+ #include "infblock.h"
+ 
+@@ -50,8 +52,7 @@
+ };
+ 
+ 
+-int ZEXPORT inflateReset(z)
+-z_streamp z;
++int ZEXPORT inflateReset(z_streamp z)
+ {
+   if (z == Z_NULL || z->state == Z_NULL)
+     return Z_STREAM_ERROR;
+@@ -64,8 +65,7 @@
+ }
+ 
+ 
+-int ZEXPORT inflateEnd(z)
+-z_streamp z;
++int ZEXPORT inflateEnd(z_streamp z)
+ {
+   if (z == Z_NULL || z->state == Z_NULL || z->zfree == Z_NULL)
+     return Z_STREAM_ERROR;
+@@ -78,11 +78,7 @@
+ }
+ 
+ 
+-int ZEXPORT inflateInit2_(z, w, version, stream_size)
+-z_streamp z;
+-int w;
+-const char *version;
+-int stream_size;
++int ZEXPORT inflateInit2_(z_streamp z, int w, const char *version, int stream_size)
+ {
+   if (version == Z_NULL || version[0] != ZLIB_VERSION[0] ||
+       stream_size != sizeof(z_stream))
+@@ -135,10 +131,7 @@
+ }
+ 
+ 
+-int ZEXPORT inflateInit_(z, version, stream_size)
+-z_streamp z;
+-const char *version;
+-int stream_size;
++int ZEXPORT inflateInit_(z_streamp z, const char *version, int stream_size)
+ {
+   return inflateInit2_(z, DEF_WBITS, version, stream_size);
+ }
+@@ -147,9 +140,7 @@
+ #define NEEDBYTE {if(z->avail_in==0)return r;r=f;}
+ #define NEXTBYTE (z->avail_in--,z->total_in++,*z->next_in++)
+ 
+-int ZEXPORT inflate(z, f)
+-z_streamp z;
+-int f;
++int ZEXPORT inflate(z_streamp z, int f)
+ {
+   int r;
+   uInt b;
+@@ -275,10 +266,7 @@
+ }
+ 
+ 
+-int ZEXPORT inflateSetDictionary(z, dictionary, dictLength)
+-z_streamp z;
+-const Bytef *dictionary;
+-uInt  dictLength;
++int ZEXPORT inflateSetDictionary(z_streamp z, const Bytef *dictionary, uInt dictLength)
+ {
+   uInt length = dictLength;
+ 
+@@ -299,8 +287,7 @@
+ }
+ 
+ 
+-int ZEXPORT inflateSync(z)
+-z_streamp z;
++int ZEXPORT inflateSync(z_streamp z)
+ {
+   uInt n;       /* number of bytes to look at */
+   Bytef *p;     /* pointer to bytes */
+@@ -357,10 +344,11 @@
+  * decompressing, PPP checks that at the end of input packet, inflate is
+  * waiting for these length bytes.
+  */
+-int ZEXPORT inflateSyncPoint(z)
+-z_streamp z;
++int ZEXPORT inflateSyncPoint(z_streamp z)
+ {
+   if (z == Z_NULL || z->state == Z_NULL || z->state->blocks == Z_NULL)
+     return Z_STREAM_ERROR;
+   return inflate_blocks_sync_point(z->state->blocks);
+ }
++
++}
+--- a/inftrees.c
++++ b/inftrees.cpp
+@@ -2,6 +2,10 @@
+  * Copyright (C) 1995-2002 Mark Adler
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
++
++#ifdef __cplusplus
++extern "C" {
++#endif
+ 
+ #include "zutil.h"
+ #include "inftrees.h"
+@@ -90,21 +94,7 @@
+ /* If BMAX needs to be larger than 16, then h and x[] should be uLong. */
+ #define BMAX 15         /* maximum bit length of any code */
+ 
+-local int huft_build(b, n, s, d, e, t, m, hp, hn, v)
+-uIntf *b;               /* code lengths in bits (all assumed <= BMAX) */
+-uInt n;                 /* number of codes (assumed <= 288) */
+-uInt s;                 /* number of simple-valued codes (0..s-1) */
+-const uIntf *d;         /* list of base values for non-simple codes */
+-const uIntf *e;         /* list of extra bits for non-simple codes */
+-inflate_huft * FAR *t;  /* result: starting table */
+-uIntf *m;               /* maximum lookup bits, returns actual */
+-inflate_huft *hp;       /* space for trees */
+-uInt *hn;               /* hufts used in space */
+-uIntf *v;               /* working area: values in order of bit length */
+-/* Given a list of code lengths and a maximum table size, make a set of
+-   tables to decode that set of codes.  Return Z_OK on success, Z_BUF_ERROR
+-   if the given code set is incomplete (the tables are still built in this
+-   case), or Z_DATA_ERROR if the input is invalid. */
++local int huft_build(uIntf *b, uInt n, uInt s, const uIntf *d, const uIntf *e, inflate_huft * FAR *t, uIntf *m, inflate_huft *hp, uInt *hn, uIntf *v)
+ {
+ 
+   uInt a;                       /* counter for codes of length k */
+@@ -128,6 +118,8 @@
+   uInt z;                       /* number of entries in current table */
+ 
+ 
++  r.base = 0;
++
+   /* Generate counts for each bit length */
+   p = c;
+ #define C0 *p++ = 0;
+@@ -290,12 +282,7 @@
+ }
+ 
+ 
+-int inflate_trees_bits(c, bb, tb, hp, z)
+-uIntf *c;               /* 19 code lengths */
+-uIntf *bb;              /* bits tree desired/actual depth */
+-inflate_huft * FAR *tb; /* bits tree result */
+-inflate_huft *hp;       /* space for trees */
+-z_streamp z;            /* for messages */
++int inflate_trees_bits(uIntf *c, uIntf *bb, inflate_huft * FAR *tb, inflate_huft *hp, z_streamp z)
+ {
+   int r;
+   uInt hn = 0;          /* hufts used in space */
+@@ -317,16 +304,7 @@
+ }
+ 
+ 
+-int inflate_trees_dynamic(nl, nd, c, bl, bd, tl, td, hp, z)
+-uInt nl;                /* number of literal/length codes */
+-uInt nd;                /* number of distance codes */
+-uIntf *c;               /* that many (total) code lengths */
+-uIntf *bl;              /* literal desired/actual bit depth */
+-uIntf *bd;              /* distance desired/actual bit depth */
+-inflate_huft * FAR *tl; /* literal/length tree result */
+-inflate_huft * FAR *td; /* distance tree result */
+-inflate_huft *hp;       /* space for trees */
+-z_streamp z;            /* for messages */
++int inflate_trees_dynamic(uInt nl, uInt nd, uIntf *c, uIntf *bl, uIntf *bd, inflate_huft * FAR *tl, inflate_huft * FAR *td, inflate_huft *hp, z_streamp z)
+ {
+   int r;
+   uInt hn = 0;          /* hufts used in space */
+@@ -395,12 +373,7 @@
+ #endif
+ 
+ 
+-int inflate_trees_fixed(bl, bd, tl, td, z)
+-uIntf *bl;               /* literal desired/actual bit depth */
+-uIntf *bd;               /* distance desired/actual bit depth */
+-inflate_huft * FAR *tl;  /* literal/length tree result */
+-inflate_huft * FAR *td;  /* distance tree result */
+-z_streamp z;             /* for memory allocation */
++int inflate_trees_fixed(uIntf *bl, uIntf *bd, inflate_huft * FAR *tl, inflate_huft * FAR *td, z_streamp z)
+ {
+ #ifdef BUILDFIXED
+   /* build fixed tables if not already */
+@@ -452,3 +425,7 @@
+   *td = fixed_td;
+   return Z_OK;
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/infutil.c
++++ b/infutil.cpp
+@@ -3,6 +3,8 @@
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
+ 
++extern "C" {
++#include "zlib_prefix.h"
+ #include "zutil.h"
+ #include "infblock.h"
+ #include "inftrees.h"
+@@ -10,6 +12,7 @@
+ #include "infutil.h"
+ 
+ struct inflate_codes_state {int dummy;}; /* for buggy compilers */
++
+ 
+ /* And'ing with mask[n] masks the lower n bits */
+ uInt inflate_mask[17] = {
+@@ -20,10 +23,7 @@
+ 
+ 
+ /* copy as much as possible from the sliding window to the output area */
+-int inflate_flush(s, z, r)
+-inflate_blocks_statef *s;
+-z_streamp z;
+-int r;
++int inflate_flush(inflate_blocks_statef *s, z_streamp z, int r)
+ {
+   uInt n;
+   Bytef *p;
+@@ -47,8 +47,7 @@
+     z->adler = s->check = (*s->checkfn)(s->check, q, n);
+ 
+   /* copy as far as end of window */
+-  zmemcpy(p, q, n);
+-  p += n;
++  if (p) { zmemcpy(p, q, n); p += n; }
+   q += n;
+ 
+   /* see if more to copy at beginning of window */
+@@ -73,8 +72,7 @@
+       z->adler = s->check = (*s->checkfn)(s->check, q, n);
+ 
+     /* copy */
+-    zmemcpy(p, q, n);
+-    p += n;
++    if (p) { zmemcpy(p, q, n); p += n; }
+     q += n;
+   }
+ 
+@@ -85,3 +83,5 @@
+   /* done */
+   return r;
+ }
++
++}
+--- a/trees.c
++++ b/trees.cpp
+@@ -2,6 +2,10 @@
+  * Copyright (C) 1995-2002 Jean-loup Gailly
+  * For conditions of distribution and use, see copyright notice in zlib.h 
+  */
++
++#ifdef __cplusplus
++extern "C" {
++#endif
+ 
+ /*
+  *  ALGORITHM
+@@ -189,10 +193,7 @@
+ #ifdef DEBUG
+ local void send_bits      OF((deflate_state *s, int value, int length));
+ 
+-local void send_bits(s, value, length)
+-    deflate_state *s;
+-    int value;  /* value to send */
+-    int length; /* number of bits */
++local void send_bits(deflate_state *s, int value, int length)
+ {
+     Tracevv((stderr," l %2d v %4x ", length, value));
+     Assert(length > 0 && length <= 15, "invalid length");
+@@ -380,8 +381,7 @@
+ /* ===========================================================================
+  * Initialize the tree data structures for a new zlib stream.
+  */
+-void _tr_init(s)
+-    deflate_state *s;
++void _tr_init(deflate_state *s)
+ {
+     tr_static_init();
+ 
+@@ -409,8 +409,7 @@
+ /* ===========================================================================
+  * Initialize a new block.
+  */
+-local void init_block(s)
+-    deflate_state *s;
++local void init_block(deflate_state *s)
+ {
+     int n; /* iterates over tree elements */
+ 
+@@ -453,10 +452,7 @@
+  * when the heap property is re-established (each father smaller than its
+  * two sons).
+  */
+-local void pqdownheap(s, tree, k)
+-    deflate_state *s;
+-    ct_data *tree;  /* the tree to restore */
+-    int k;               /* node to move down */
++local void pqdownheap(deflate_state *s, ct_data *tree, int k)
+ {
+     int v = s->heap[k];
+     int j = k << 1;  /* left son of k */
+@@ -488,9 +484,7 @@
+  *     The length opt_len is updated; static_len is also updated if stree is
+  *     not null.
+  */
+-local void gen_bitlen(s, desc)
+-    deflate_state *s;
+-    tree_desc *desc;    /* the tree descriptor */
++local void gen_bitlen(deflate_state *s, tree_desc *desc)
+ {
+     ct_data *tree        = desc->dyn_tree;
+     int max_code         = desc->max_code;
+@@ -575,10 +569,7 @@
+  * OUT assertion: the field code is set for all tree elements of non
+  *     zero code length.
+  */
+-local void gen_codes (tree, max_code, bl_count)
+-    ct_data *tree;             /* the tree to decorate */
+-    int max_code;              /* largest code with non zero frequency */
+-    ushf *bl_count;            /* number of codes at each bit length */
++local void gen_codes (ct_data *tree, int max_code, ushf *bl_count)
+ {
+     ush next_code[MAX_BITS+1]; /* next code value for each bit length */
+     ush code = 0;              /* running code value */
+@@ -617,9 +608,7 @@
+  *     and corresponding code. The length opt_len is updated; static_len is
+  *     also updated if stree is not null. The field max_code is set.
+  */
+-local void build_tree(s, desc)
+-    deflate_state *s;
+-    tree_desc *desc; /* the tree descriptor */
++local void build_tree(deflate_state *s, tree_desc *desc)
+ {
+     ct_data *tree         = desc->dyn_tree;
+     const ct_data *stree  = desc->stat_desc->static_tree;
+@@ -704,10 +693,7 @@
+  * Scan a literal or distance tree to determine the frequencies of the codes
+  * in the bit length tree.
+  */
+-local void scan_tree (s, tree, max_code)
+-    deflate_state *s;
+-    ct_data *tree;   /* the tree to be scanned */
+-    int max_code;    /* and its largest code of non zero frequency */
++local void scan_tree (deflate_state *s, ct_data *tree, int max_code)
+ {
+     int n;                     /* iterates over all tree elements */
+     int prevlen = -1;          /* last emitted length */
+@@ -749,10 +735,7 @@
+  * Send a literal or distance tree in compressed form, using the codes in
+  * bl_tree.
+  */
+-local void send_tree (s, tree, max_code)
+-    deflate_state *s;
+-    ct_data *tree; /* the tree to be scanned */
+-    int max_code;       /* and its largest code of non zero frequency */
++local void send_tree (deflate_state *s, ct_data *tree, int max_code)
+ {
+     int n;                     /* iterates over all tree elements */
+     int prevlen = -1;          /* last emitted length */
+@@ -800,8 +783,7 @@
+  * Construct the Huffman tree for the bit lengths and return the index in
+  * bl_order of the last bit length code to send.
+  */
+-local int build_bl_tree(s)
+-    deflate_state *s;
++local int build_bl_tree(deflate_state *s)
+ {
+     int max_blindex;  /* index of last bit length code of non zero freq */
+ 
+@@ -835,9 +817,7 @@
+  * lengths of the bit length codes, the literal tree and the distance tree.
+  * IN assertion: lcodes >= 257, dcodes >= 1, blcodes >= 4.
+  */
+-local void send_all_trees(s, lcodes, dcodes, blcodes)
+-    deflate_state *s;
+-    int lcodes, dcodes, blcodes; /* number of codes for each tree */
++local void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes)
+ {
+     int rank;                    /* index in bl_order */
+ 
+@@ -864,11 +844,7 @@
+ /* ===========================================================================
+  * Send a stored block
+  */
+-void _tr_stored_block(s, buf, stored_len, eof)
+-    deflate_state *s;
+-    charf *buf;       /* input block */
+-    ulg stored_len;   /* length of input block */
+-    int eof;          /* true if this is the last block for a file */
++void _tr_stored_block(deflate_state *s, charf *buf, ulg stored_len, int eof)
+ {
+     send_bits(s, (STORED_BLOCK<<1)+eof, 3);  /* send block type */
+ #ifdef DEBUG
+@@ -889,8 +865,7 @@
+  * To simplify the code, we assume the worst case of last real code encoded
+  * on one bit only.
+  */
+-void _tr_align(s)
+-    deflate_state *s;
++void _tr_align(deflate_state *s)
+ {
+     send_bits(s, STATIC_TREES<<1, 3);
+     send_code(s, END_BLOCK, static_ltree);
+@@ -918,11 +893,7 @@
+  * Determine the best encoding for the current block: dynamic trees, static
+  * trees or store, and output the encoded block to the zip file.
+  */
+-void _tr_flush_block(s, buf, stored_len, eof)
+-    deflate_state *s;
+-    charf *buf;       /* input block, or NULL if too old */
+-    ulg stored_len;   /* length of input block */
+-    int eof;          /* true if this is the last block for a file */
++void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int eof)
+ {
+     ulg opt_lenb, static_lenb; /* opt_len and static_len in bytes */
+     int max_blindex = 0;  /* index of last bit length code of non zero freq */
+@@ -1018,10 +989,7 @@
+  * Save the match info and tally the frequency counts. Return true if
+  * the current block must be flushed.
+  */
+-int _tr_tally (s, dist, lc)
+-    deflate_state *s;
+-    unsigned dist;  /* distance of matched string */
+-    unsigned lc;    /* match length-MIN_MATCH or unmatched char (if dist==0) */
++int _tr_tally (deflate_state *s, unsigned dist, unsigned lc)
+ {
+     s->d_buf[s->last_lit] = (ush)dist;
+     s->l_buf[s->last_lit++] = (uch)lc;
+@@ -1068,10 +1036,7 @@
+ /* ===========================================================================
+  * Send the block data compressed using the given Huffman trees
+  */
+-local void compress_block(s, ltree, dtree)
+-    deflate_state *s;
+-    ct_data *ltree; /* literal tree */
+-    ct_data *dtree; /* distance tree */
++local void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
+ {
+     unsigned dist;      /* distance of matched string */
+     int lc;             /* match length or unmatched char (if dist == 0) */
+@@ -1121,8 +1086,7 @@
+  * IN assertion: the fields freq of dyn_ltree are set and the total of all
+  * frequencies does not exceed 64K (to fit in an int on 16 bit machines).
+  */
+-local void set_data_type(s)
+-    deflate_state *s;
++local void set_data_type(deflate_state *s)
+ {
+     int n = 0;
+     unsigned ascii_freq = 0;
+@@ -1138,9 +1102,7 @@
+  * method would use a table)
+  * IN assertion: 1 <= len <= 15
+  */
+-local unsigned bi_reverse(code, len)
+-    unsigned code; /* the value to invert */
+-    int len;       /* its bit length */
++local unsigned bi_reverse(unsigned code, int len)
+ {
+     register unsigned res = 0;
+     do {
+@@ -1153,8 +1115,7 @@
+ /* ===========================================================================
+  * Flush the bit buffer, keeping at most 7 bits in it.
+  */
+-local void bi_flush(s)
+-    deflate_state *s;
++local void bi_flush(deflate_state *s)
+ {
+     if (s->bi_valid == 16) {
+         put_short(s, s->bi_buf);
+@@ -1170,8 +1131,7 @@
+ /* ===========================================================================
+  * Flush the bit buffer and align the output on a byte boundary
+  */
+-local void bi_windup(s)
+-    deflate_state *s;
++local void bi_windup(deflate_state *s)
+ {
+     if (s->bi_valid > 8) {
+         put_short(s, s->bi_buf);
+@@ -1189,11 +1149,7 @@
+  * Copy a stored block, storing first the length and its
+  * one's complement if requested.
+  */
+-local void copy_block(s, buf, len, header)
+-    deflate_state *s;
+-    charf    *buf;    /* the input data */
+-    unsigned len;     /* its length */
+-    int      header;  /* true if block header must be written */
++local void copy_block(deflate_state *s, charf *buf, unsigned len, int header)
+ {
+     bi_windup(s);        /* align on byte boundary */
+     s->last_eob_len = 8; /* enough lookahead for inflate */
+@@ -1212,3 +1168,7 @@
+         put_byte(s, *buf++);
+     }
+ }
++
++#ifdef __cplusplus
++}
++#endif
+--- a/uncompr.c
++++ b/uncompr.cpp
+@@ -5,6 +5,7 @@
+ 
+ /* @(#) $Id$ */
+ 
++#include "zlib_prefix.h"
+ #include "zlib.h"
+ 
+ /* ===========================================================================
+@@ -22,11 +23,7 @@
+    enough memory, Z_BUF_ERROR if there was not enough room in the output
+    buffer, or Z_DATA_ERROR if the input data was corrupted.
+ */
+-int ZEXPORT uncompress (dest, destLen, source, sourceLen)
+-    Bytef *dest;
+-    uLongf *destLen;
+-    const Bytef *source;
+-    uLong sourceLen;
++int ZEXPORT uncompress(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen)
+ {
+     z_stream stream;
+     int err;
+--- a/zlib.h
++++ b/zlib.h
+@@ -83,7 +83,6 @@
+ 
+     int     data_type;  /* best guess about the data type: ascii or binary */
+     uLong   adler;      /* adler32 value of the uncompressed data */
+-    uLong   reserved;   /* reserved for future use */
+ } z_stream;
+ 
+ typedef z_stream FAR *z_streamp;
+--- /dev/null
++++ b/zlib_prefix.h
+@@ -0,0 +1,21 @@
++/* zlib_prefix.h -- the zlib 1.1.4 entry points linked into the tools carry a version prefix */
++
++#ifndef ZLIB_PREFIX_H
++#define ZLIB_PREFIX_H
++
++#define adler32                 z_1_1_4_adler32
++#define crc32                   z_1_1_4_crc32
++#define get_crc_table           z_1_1_4_get_crc_table
++#define inflate                 z_1_1_4_inflate
++#define inflateEnd              z_1_1_4_inflateEnd
++#define inflateReset            z_1_1_4_inflateReset
++#define inflateInit_            z_1_1_4_inflateInit_
++#define inflateInit2_           z_1_1_4_inflateInit2_
++#define inflateSetDictionary    z_1_1_4_inflateSetDictionary
++#define inflateSync             z_1_1_4_inflateSync
++#define inflateSyncPoint        z_1_1_4_inflateSyncPoint
++#define zcalloc                 z_1_1_4_zcalloc
++#define zcfree                  z_1_1_4_zcfree
++#define inflate_fast            z_1_1_4_inflate_fast
++
++#endif /* ZLIB_PREFIX_H */
+--- a/zutil.c
++++ b/zutil.cpp
+@@ -5,7 +5,16 @@
+ 
+ /* @(#) $Id$ */
+ 
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#include "zlib_prefix.h"
+ #include "zutil.h"
++
++/* CoD adaptation: engine allocation retains zero-initialization and failure policy. */
++extern void *Z_MallocInternal(int size);
++extern void Z_FreeInternal(void *ptr);
+ 
+ struct internal_state      {int dummy;}; /* for buggy compilers */
+ 
+@@ -38,8 +47,7 @@
+ #  endif
+ int z_verbose = verbose;
+ 
+-void z_error (m)
+-    char *m;
++void z_error (char *m)
+ {
+     fprintf(stderr, "%s\n", m);
+     exit(1);
+@@ -49,8 +57,7 @@
+ /* exported to allow conversion of error code to string for compress() and
+  * uncompress()
+  */
+-const char * ZEXPORT zError(err)
+-    int err;
++const char * ZEXPORT zError(int err)
+ {
+     return ERR_MSG(err);
+ }
+@@ -58,10 +65,7 @@
+ 
+ #ifndef HAVE_MEMCPY
+ 
+-void zmemcpy(dest, source, len)
+-    Bytef* dest;
+-    const Bytef* source;
+-    uInt  len;
++void zmemcpy(Bytef* dest, const Bytef* source, uInt len)
+ {
+     if (len == 0) return;
+     do {
+@@ -69,10 +73,7 @@
+     } while (--len != 0);
+ }
+ 
+-int zmemcmp(s1, s2, len)
+-    const Bytef* s1;
+-    const Bytef* s2;
+-    uInt  len;
++int zmemcmp(const Bytef* s1, const Bytef* s2, uInt len)
+ {
+     uInt j;
+ 
+@@ -82,9 +83,7 @@
+     return 0;
+ }
+ 
+-void zmemzero(dest, len)
+-    Bytef* dest;
+-    uInt  len;
++void zmemzero(Bytef* dest, uInt len)
+ {
+     if (len == 0) return;
+     do {
+@@ -205,21 +204,19 @@
+ extern void   free   OF((voidpf ptr));
+ #endif
+ 
+-voidpf zcalloc (opaque, items, size)
+-    voidpf opaque;
+-    unsigned items;
+-    unsigned size;
+-{
+-    if (opaque) items += size - size; /* make compiler happy */
+-    return (voidpf)calloc(items, size);
+-}
+-
+-void  zcfree (opaque, ptr)
+-    voidpf opaque;
+-    voidpf ptr;
+-{
+-    free(ptr);
++voidpf zcalloc (voidpf opaque, unsigned items, unsigned size)
++{
++    return (voidpf)Z_MallocInternal(items * size);
++}
++
++void  zcfree (voidpf opaque, voidpf ptr)
++{
++    Z_FreeInternal(ptr);
+     if (opaque) return; /* make compiler happy */
+ }
+ 
+ #endif /* MY_ZCALLOC */
++
++#ifdef __cplusplus
++}
++#endif
